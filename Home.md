@@ -1,3 +1,16 @@
+## Table of Contents
+
+* [Install the SDK](#install)
+* [Integrate into your project](#integration)
+* [Test mode](#testmode)
+* [Tracking Events](#tracking)
+    * [Tracking User Registrations](#tracking_register)
+    * [Tracking In-App Purchases](#tracking_purchase)
+    * [Tracking Custom Events](#tracking_custom)
+* [Delegate](#delegate)
+* [Further information](#further_information)
+
+
 <a name="install"></a>
 ## Install the SDK
 
