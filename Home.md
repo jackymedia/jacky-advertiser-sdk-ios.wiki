@@ -19,7 +19,7 @@ Alternatively, if you don't want to (or can't) use CocoaPods, you can install th
 #### Step 1: Download
 Download the SDK archive from **TODO** and unzip it to an arbitrary location.
 
-#### Step 2: Add Jacky framework to project
+#### Step 2: Add Jacky Advertiser framework to project
 Open the folder that was unzipped and drag and drop the `JackyAdvertiserSDK.framework` folder into the "Frameworks" group in your Xcode project (or somewhere else, if you want).
 
 ![Drag framework](wiki/images/framework_installation_1_drag_drop.png)
@@ -44,3 +44,27 @@ Find the **AdSupport** framework and add it. Repeat the process for the **System
 Finally, make sure that the **AdSupport** framework is marked as "optional" to ensure compatibility with iOS versions before iOS6.
 
 ![Make framework optional](wiki/images/framework_installation_5_optional_frameworks.png)
+
+
+<a name="integration"></a>
+## Integration
+
+To get started, your app needs to identify itself. To do this, open your `AppDelegate.m` file, import the SDK's main header file and call `[JKYAdvertiserManager startWithAPIKey:andAPISecret:]` in `application:didFinishLaunchingWithOptions:`:
+
+```objc
+#import <JackyAdvertiserSDK/JackyAdvertiserSDK.h>
+
+...
+
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
+{
+    // ...
+    
+    [[JKYAdvertiserManager sharedManager] startWithAPIKey:@"<YOUR API KEY>"
+                                             andAPISecret:@"<YOUR API SECRET>"];
+
+    // ...
+}
+```
+
+You can obtain your API key and secret from the [Jacky Advertiser Dashboard](http://www.example.com) **TODO**.
