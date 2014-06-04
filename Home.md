@@ -68,3 +68,23 @@ To get started, your app needs to identify itself. To do this, open your `AppDel
 ```
 
 You can obtain your API key and secret from the [Jacky Advertiser Dashboard](http://www.example.com) **TODO**.
+
+
+<a name="testmode"></a>
+## Test mode
+
+To make initial testing easier for you, we provide a **test mode**, which allows you to test all features of the SDK without further configuration in the Jacky Advertiser Dashboard.
+
+**Important: Before you can submit actual tracking requests, you need to hit every tracking event once with test mode enabled! This is a safety net to ensure that your tracking code is correct. You can see the verification status for every event type in your [Jacky Advertiser Dashboard](http://www.example.com) *TODO*.**
+
+By default, test mode is disabled, so let's enable it for now. You can toggle test mode via the `testModeEnabled` property on `JKYAdvertiserManager`. Make sure you do this **before** calling `startWithAPIKey:andAPISecret:`:
+
+```objc
+[JKYAdvertiserManager sharedManager].testModeEnabled = YES;
+
+[[JKYAdvertiserManager sharedManager] startWithAPIKey:@"<YOUR API KEY>"
+                                             andAPISecret:@"<YOUR API SECRET>"];
+```
+
+**Don't forget to disable test mode in your production code!**
+
