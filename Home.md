@@ -185,3 +185,8 @@ and implement the methods that you're interested in
 }
 ```
 
+
+<a name="further_information"></a>
+## Further information
+
+Of course, we also have a [**full API reference**](http://jackymedia.github.io/jacky-advertiser-sdk-ios/).
