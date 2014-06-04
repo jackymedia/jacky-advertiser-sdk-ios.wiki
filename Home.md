@@ -2,7 +2,7 @@
 ## Install the SDK
 
 ### CocoaPods
-The recommended way to install the Jacky Affiliates SDK is to use [CocoaPods](http://www.cocoapods.org). Just add the `JackyAdvertiserSDK` pod to your `Podfile`:
+The recommended way to install the Jacky Advertiser SDK is to use [CocoaPods](http://www.cocoapods.org). Just add the `JackyAdvertiserSDK` pod to your `Podfile`:
 
 ```ruby
 pod "JackyAdvertiserSDK" 
@@ -83,8 +83,79 @@ By default, test mode is disabled, so let's enable it for now. You can toggle te
 [JKYAdvertiserManager sharedManager].testModeEnabled = YES;
 
 [[JKYAdvertiserManager sharedManager] startWithAPIKey:@"<YOUR API KEY>"
-                                             andAPISecret:@"<YOUR API SECRET>"];
+                                         andAPISecret:@"<YOUR API SECRET>"];
 ```
 
 **Don't forget to disable test mode in your production code!**
+
+
+
+<a name="tracking"></a>
+## Tracking Events
+
+The Jacky Advertiser SDK allows you to track several different kinds of events, like user registrations, in-app purchases, or even custom events.
+
+In general, the event tracking API is "fire and forget" - just submit your tracking request and forget about it. The Jacky SDK will do the heavy lifting and ensure that all events are delivered by repeating failed requests, monitoring the device's connectivity and potentially storing unsent tracking requests in a persistent queue for later retrying.
+
+For this reason, the tracking API does not allow to pass completion blocks/callbacks. However, in case you are interested in failures (which is generally a good idea, especially during development), you can [register a delegate](#delegate).
+
+
+<a name="tracking_register"></a>
+### Tracking User Registrations
+
+Tracking user registrations is easy. Just supply a unique user ID and an arbitrary (human-readable) name of that user:
+
+```objc
+[[JKYAdvertiserManager sharedManager] trackRegistrationOfUserWithId:@"123"
+                                                            andName:@"John Doe"];
+```
+
+This code should usually be called within the completion handler for successful registrations. The user ID can be an arbitrary ID string, as long as it is unique.
+
+
+<a name="tracking_purchase"></a>
+### Tracking In-App Purchases
+
+Depending on how you handle purchases, there are two alternatives for tracking them.
+
+1. You can manually provide a product identifier, it's price (as an `NSDecimalNumber`) and the corresponding currency (as a 3-letter [ISO 4217 code](http://en.wikipedia.org/wiki/ISO_4217)):
+
+    ```objc
+	NSDecimalNumber *price = [NSDecimalNumber decimalNumberWithDecimal:[@(0.89f) decimalValue]];
+	[[JKYAdvertiserManager sharedManager] trackInAppPurchaseWithProductIdentifier:@"com.example.testproduct"
+	                                                                        price:price
+	                                                                 currencyCode:@"EUR"];
+	```
+
+
+2. Or you can just provide an [`SKProduct`](https://developer.apple.com/library/mac/documentation/StoreKit/Reference/SKProduct_Reference/Reference/Reference.html) obtained from StoreKit, and the identifier, price and currency are automatically extracted:
+
+	```objc
+	SKProduct *product = ...
+	[[JKYAdvertiserManager sharedManager] trackInAppPurchaseWithProduct:product];
+	```
+
+<a name="tracking_custom"></a>
+### Tracking Custom Events
+
+Apart from the built-in event types, you can also track custom events:
+
+```objc
+NSDictionary *userInfo = @{
+    @"xyz": @42,
+    @"foo": @"bar"
+};
+[[JKYAdvertiserManager sharedManager] trackCustomEvent:@"subscribed_to_newsletter"
+                                              userInfo:userInfo];
+```
+
+The user info is optional and can contain any structure that can be [converted into valid JSON](https://developer.apple.com/library/ios/documentation/foundation/reference/nsjsonserialization_class/Reference/Reference.html).
+
+
+**Please note:** Before you can track custom events, you need to define them in your [Jacky Advertiser Dashboard](http://www.example.com) **TODO**.
+
+
+
+<a name="delegate"></a>
+## Delegate
 
