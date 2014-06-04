@@ -159,3 +159,29 @@ The user info is optional and can contain any structure that can be [converted i
 <a name="delegate"></a>
 ## Delegate
 
+The `JKYAdvertiserManager` defines a delegate protocol that you can implement to get notified about certain events like tracking errors.
+
+Just adopt the `JKYAdvertiserManagerDelegate` protocol (for example, in your `AppDelegate`):
+
+```objc
+@interface AppDelegate () <JKYAdvertiserManagerDelegate>
+// ...
+```
+
+set the `delegate` property
+
+```objc
+[JKYAdvertiserManager sharedManager].delegate = self;
+```
+
+and implement the methods that you're interested in
+
+```objc
+#pragma mark - JKYAdvertiserManagerDelegate
+
+- (void)jackyAdvertiserManager:(JKYAdvertiserManager *)manager trackingRequestDidFailWithError:(NSError *)error
+{
+    NSLog(@"Jacky tracking request failed: %@", error);
+}
+```
+
