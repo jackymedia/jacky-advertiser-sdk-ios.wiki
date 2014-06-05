@@ -112,6 +112,8 @@ In general, the event tracking API is "fire and forget" - just submit your track
 
 For this reason, the tracking API does not allow to pass completion blocks/callbacks. However, in case you are interested in failures (which is generally a good idea, especially during development), you can [register a delegate](#delegate).
 
+**Please note: The SDK will detect if the user's app installation originates from the Jacky network (that is, if the user is coming from a Jacky ad). If this is not the case, event tracking is immediately disabled.**
+
 
 <a name="tracking_register"></a>
 ### Tracking User Registrations
