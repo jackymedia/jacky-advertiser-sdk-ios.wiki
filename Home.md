@@ -30,7 +30,7 @@ Alternatively, if you don't want to (or can't) use CocoaPods, you can install th
 
 
 #### Step 1: Download
-Download the SDK archive from **TODO** and unzip it to an arbitrary location.
+Download the latest [SDK archive ZIP](https://github.com/jackymedia/jacky-advertiser-sdk-ios/archive/0.9.zip) and unzip it to an arbitrary location.
 
 #### Step 2: Add Jacky Advertiser framework to project
 Open the folder that was unzipped and drag and drop the `JackyAdvertiserSDK.framework` folder into the "Frameworks" group in your Xcode project (or somewhere else, if you want).
@@ -80,7 +80,7 @@ To get started, your app needs to identify itself. To do this, open your `AppDel
 }
 ```
 
-You can obtain your API key and secret from the [Jacky Advertiser Dashboard](http://www.example.com) **TODO**.
+You can obtain your API key and secret from the [Jacky Advertiser Dashboard](https://www.jackymedia.com/advertiser/).
 
 
 <a name="testmode"></a>
@@ -88,7 +88,7 @@ You can obtain your API key and secret from the [Jacky Advertiser Dashboard](htt
 
 To make initial testing easier for you, we provide a **test mode**, which allows you to test all features of the SDK without further configuration in the Jacky Advertiser Dashboard.
 
-**Important: Before you can submit actual tracking requests, you need to hit every tracking event once with test mode enabled! This is a safety net to ensure that your tracking code is correct. You can see the verification status for every event type in your [Jacky Advertiser Dashboard](http://www.example.com) *TODO*.**
+**Important: Before you can submit actual tracking requests, you need to hit every tracking event once with test mode enabled! This is a safety net to ensure that your tracking code is correct. You can see the verification status for every event type in your [Jacky Advertiser Dashboard](https://www.jackymedia.com/advertiser/).**
 
 By default, test mode is disabled, so let's enable it for now. You can toggle test mode via the `testModeEnabled` property on `JKYAdvertiserManager`. Make sure you do this **before** calling `startWithAPIKey:andAPISecret:`:
 
@@ -167,7 +167,7 @@ NSDictionary *userInfo = @{
 The user info is optional and can contain any structure that can be [converted into valid JSON](https://developer.apple.com/library/ios/documentation/foundation/reference/nsjsonserialization_class/Reference/Reference.html).
 
 
-**Please note:** Before you can track custom events, you need to define them in your [Jacky Advertiser Dashboard](http://www.example.com) **TODO**.
+**Please note:** Before you can track custom events, you need to define them in your [Jacky Advertiser Dashboard](https://www.jackymedia.com/advertiser/).
 
 
 
