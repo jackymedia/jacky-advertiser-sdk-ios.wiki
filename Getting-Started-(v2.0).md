@@ -52,11 +52,11 @@ Select your project in the project navigator on the left, then select your app's
 
 Find the **AdSupport** framework and add it. Repeat the process for the **SystemConfiguration** framework (if not already in the list).
 
-![Add system framework](wiki/images/framework_installation_4_ad_support.png)
+![Add system framework](images/framework_installation_4_ad_support.png)
 
 Finally, make sure that the **AdSupport** framework is marked as "optional" to ensure compatibility with iOS versions before iOS6.
 
-![Make framework optional](wiki/images/framework_installation_5_optional_frameworks.png)
+![Make framework optional](images/framework_installation_5_optional_frameworks.png)
 
 
 <a name="integration"></a>
@@ -185,14 +185,14 @@ set the `delegate` property
 
 and implement the methods that you're interested in
 
-    ```objc
-    #pragma mark - JKYAdvertiserManagerDelegate
-    
-    - (void)jackyAdvertiserManager:(JKYAdvertiserManager *)manager trackingRequestDidFailWithError:(NSError *)error
-    {
-        NSLog(@"Jacky tracking request failed: %@", error);
-    }
-    ```
+```objc
+#pragma mark - JKYAdvertiserManagerDelegate
+
+- (void)jackyAdvertiserManager:(JKYAdvertiserManager *)manager trackingRequestDidFailWithError:(NSError *)error
+{
+    NSLog(@"Jacky tracking request failed: %@", error);
+}
+```
 
 
 <a name="further_information"></a>
